@@ -18,7 +18,7 @@ users_accounts:
     ssh_public_key: "<ssh_public_key>"
 ```
 
-- `sudo: true`: adds the user to the sudo group
+- `sudo`: adds the user to the `sudo` group when `true`, removes them when `false`.
 - `ssh_public_key`: the user's public SSH key for key-based auth
 
 The security role derives the `AllowUsers` SSH whitelist from this list
@@ -37,7 +37,7 @@ users_passwords:
   <username>: "<hash>"
 ```
 
-Only users with `sudo: true` in users.yml need an entry here. 
+Only users with `sudo: true` in users.yml need an entry here.
 Changing a hash in the vault updates the user's password on the next run.
 
 ## Security hardening

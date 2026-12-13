@@ -54,3 +54,9 @@ def test_docker_daemon_config(host):
     assert "log-opts" in f.content_string
     assert "max-size" in f.content_string
     assert "max-file" in f.content_string
+
+def test_sudo_granted(host):
+    assert "sudo" in host.user("alice").groups
+
+def test_sudo_revoked_for_non_sudo_user(host):
+    assert "sudo" not in host.user("bob").groups

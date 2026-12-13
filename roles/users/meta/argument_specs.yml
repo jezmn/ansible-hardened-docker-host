@@ -21,7 +21,8 @@ argument_specs:
             type: bool
             default: false
             description:
-              - Whether the user is added to the sudo group.
+              - Whether the user is in the sudo group.
+              - Users set to false are removed from the group.
               - Sudo users also need an entry in users_passwords.
           ssh_public_key:
             type: str

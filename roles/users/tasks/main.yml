@@ -18,6 +18,33 @@
     state: present
   loop: "{{ users_accounts }}"
 
+- name: Read supplementary groups for each account
+  ansible.builtin.command:
+    argv:
+      - id
+      - -nG
+      - "{{ item.name }}"
+  register: users_current_groups
+  changed_when: false
+  loop: "{{ users_accounts }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Ensure non-sudo users are not in the sudo group
+  ansible.builtin.command:
+    argv:
+      - gpasswd
+      - -d
+      - "{{ item.item.name }}"
+      - sudo
+  loop: "{{ users_current_groups.results }}"
+  when:
+    - not item.item.sudo
+    - "'sudo' in item.stdout.split()"
+  changed_when: true
+  loop_control:
+    label: "{{ item.item.name }}"
+
 - name: Set up authorized SSH key for each user
   ansible.posix.authorized_key:
     user: "{{ item.name }}"

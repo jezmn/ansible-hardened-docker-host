@@ -1,4 +1,14 @@
 ---
+- name: Grant sudo to a user the role manages without it
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Add bob to the sudo group
+      ansible.builtin.user:
+        name: bob
+        groups: sudo
+        append: true
+
 - name: Damage SSH configuration
   import_playbook: damage.yml
 
