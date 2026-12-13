@@ -137,6 +137,13 @@ so the journal cannot grow unbounded on busy hosts:
 security_journald_max_use: "1G"
 ```
 
+**SSH port**: 22 by default. Both `sshd` and the UFW limit rule use it, so
+changing it once updates both:
+
+```yaml
+security_ssh_port: 22
+```
+
 **SSH TCP forwarding**: disabled by default (CIS 5.1.8). Set to `"yes"`
 only if a user needs `ssh -L` / `ssh -R` / `ssh -D` tunnels:
 

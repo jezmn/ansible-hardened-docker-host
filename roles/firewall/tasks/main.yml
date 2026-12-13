@@ -16,7 +16,7 @@
     proto: "{{ item.proto }}"
   loop:
     - rule: 'limit'
-      port: '22'
+      port: "{{ security_ssh_port }}"
       proto: 'tcp'
     - rule: 'allow'
       port: '80'

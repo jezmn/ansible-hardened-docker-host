@@ -115,3 +115,11 @@ argument_specs:
         type: str
         default: "1G"
         description: Max journald disk usage. Mirrors systemd-journald SystemMaxUse.
+
+      security_ssh_port:
+        type: int
+        required: false
+        default: 22
+        description:
+          - Shared by sshd_config and the firewall UFW limit rule.
+            Changing it affects both at once.

@@ -78,3 +78,6 @@ security_shell_timeout: 900
 
 # Cap journald disk usage. Prevents /var/log/journal from filling the disk.
 security_journald_max_use: "1G"
+
+# shared by sshd_config and the firewall UFW limit rule
+security_ssh_port: 22

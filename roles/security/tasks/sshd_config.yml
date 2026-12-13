@@ -33,7 +33,7 @@
   loop:
     - { key: "PasswordAuthentication", value: "no" }
     - { key: "PermitRootLogin", value: "prohibit-password" }
-    - { key: "Port", value: "22" }
+    - { key: "Port", value: "{{ security_ssh_port }}" }
     - { key: "UseDNS", value: "no" }
     - { key: "PermitEmptyPasswords", value: "no" }
     - { key: "KbdInteractiveAuthentication", value: "no" }
