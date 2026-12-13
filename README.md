@@ -25,8 +25,8 @@ OpenSCAP audit apply only to Ubuntu 24.04 LTS.
 
 ### Docker host
 
-- Docker CE + buildx + compose plugin from the official repo, weekly
-  `docker system prune` (volume pruning opt-in).
+- Weekly selective prune.
+- Docker CE, buildx and the compose plugin.
 - Removes conflicting distribution-provided `docker.io`/`containerd` first.
 - Uses the official Docker repository for the host's distribution and release
   codename.

@@ -191,7 +191,7 @@ docker container prune -f                    # stopped containers
 docker builder prune -f --keep-storage=5GB   # hard cap on build cache
 ```
 
-Volumes are not pruned. To include anonymous volumes, set `docker_prune_volumes: true`.
+Volumes are not pruned.
 
 ## Swap
 

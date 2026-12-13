@@ -7,12 +7,6 @@ argument_specs:
         Docker repository, seeds daemon.json on fresh hosts and schedules a
         weekly cleanup cron.
     options:
-      docker_prune_volumes:
-        type: bool
-        default: false
-        description:
-          - Whether the weekly cleanup includes anonymous volumes.
-          - Set to true only if all data lives in named volumes or bind mounts.
       docker_image_prune_older_than:
         type: str
         default: "168h"

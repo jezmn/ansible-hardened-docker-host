@@ -22,14 +22,6 @@ bootstrap role, not by `users`, so listing it in `users_accounts` would
 duplicate its management (user creation, password hash). It is whitelisted
 via `security_ssh_extra_allowed_users`, whose default is `[ansible]`.
 
-## Docker cleanup cron without `--volumes` by default
-
-Weekly `docker system prune -af` on Sundays at 03:00. `--volumes` is off by
-default (`docker_prune_volumes: false`) because pruning unused *anonymous*
-volumes can delete data that only lives in a volume (e.g. a database). Safe
-default; opt in via the variable if all data lives in named volumes or bind
-mounts.
-
 ## Docker GPG key with `force: true`
 
 The key is fetched with `force: true` (~2KB per run). Without it, `get_url`
