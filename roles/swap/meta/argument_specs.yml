@@ -22,9 +22,3 @@ argument_specs:
         default: present
         choices: [absent, present]
         description: Whether the swap file should exist.
-      swap_test_mode:
-        type: bool
-        default: false
-        description:
-          - Run in test mode (do not create the swap file).
-          - Used by CI to validate the role without a real swap.

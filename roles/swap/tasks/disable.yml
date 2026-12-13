@@ -6,9 +6,7 @@
       - "{{ swap_file_path }}"
   args:
     removes: "{{ swap_file_path }}"
-  when:
-    - ansible_facts.memory_mb['swap']['total'] > 0
-    - not swap_test_mode
+  when: ansible_facts.memory_mb['swap']['total'] > 0
 
 - name: Ensure swap file doesn't exist (if configured).
   ansible.builtin.file:

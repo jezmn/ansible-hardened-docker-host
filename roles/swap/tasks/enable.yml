@@ -1,7 +1,6 @@
 ---
 - name: Get mount info for swap file path
   ansible.builtin.set_fact:
-    swap_file_mount: "{{ item.mount }}"
     swap_file_fstype: "{{ item.fstype }}"
   loop: "{{ ansible_facts.mounts }}"
   when: swap_file_path is match(item.mount ~ '/?.*') or swap_file_path == item.mount
