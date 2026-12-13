@@ -33,3 +33,4 @@ argument_specs:
         description:
           - Password hashes keyed by username, sourced from group_vars/servers/vault.yml.
           - Required for sudo users; validated by an assert in the role.
+          - Changing a hash updates the user's password on the next run.

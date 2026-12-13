@@ -37,8 +37,8 @@ users_passwords:
   <username>: "<hash>"
 ```
 
-Only users with `sudo: true` in users.yml need an entry here. Non-sudo users
-can skip it.
+Only users with `sudo: true` in users.yml need an entry here. 
+Changing a hash in the vault updates the user's password on the next run.
 
 ## Security hardening
 
