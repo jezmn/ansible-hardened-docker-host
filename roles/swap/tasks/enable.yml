@@ -23,6 +23,17 @@
     creates: "{{ swap_file_path }}"
   notify: Make and enable swap file
 
+- name: Detect swap file that is not active
+  ansible.builtin.command:
+    argv:
+      - swapon
+      - "--show=NAME"
+      - "--noheadings"
+  register: swap_file_active
+  changed_when: swap_file_path not in swap_file_active.stdout_lines
+  check_mode: false
+  notify: Make and enable swap file
+
 - name: Set permissions on swap file.
   ansible.builtin.file:
     path: "{{ swap_file_path }}"
