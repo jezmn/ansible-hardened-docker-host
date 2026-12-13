@@ -154,6 +154,13 @@ security_autoupdate_reboot: "false"
 security_autoupdate_reboot_time: "02:00"
 ```
 
+**Reboot after updates** (`reboot_if_needed`): the playbook reboots the host
+at the end of a run when a package update requires it.
+
+```yaml
+reboot_if_needed_enabled: "true"
+```
+
 ## Docker disk hygiene
 
 ### daemon.json

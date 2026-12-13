@@ -5,3 +5,10 @@ argument_specs:
     description:
       - Reboots when /var/run/reboot-required exists (e.g. after kernel or
         security updates) and waits for the host to come back.
+    options:
+      reboot_if_needed_enabled:
+        type: bool
+        required: false
+        default: true
+        description:
+          - Set to false to skip the reboot and restart the host later yourself.

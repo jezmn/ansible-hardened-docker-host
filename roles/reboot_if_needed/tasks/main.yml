@@ -6,4 +6,6 @@
 
 - name: Reboot the machine if needed
   ansible.builtin.reboot:
-  when: reboot_if_needed_reboot_required_file.stat.exists
+  when:
+    - reboot_if_needed_enabled | bool
+    - reboot_if_needed_reboot_required_file.stat.exists
