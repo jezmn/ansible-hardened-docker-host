@@ -50,4 +50,5 @@
     user: "{{ item.name }}"
     key: "{{ item.ssh_public_key }}"
     state: present
+    exclusive: true
   loop: "{{ users_accounts }}"
