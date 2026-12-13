@@ -10,7 +10,6 @@
     dest: /etc/ssh/sshd_config.ansible-backup
     remote_src: true
     mode: "0600"
-    validate: 'sshd -T -f %s'
   when:
     - not ansible_check_mode
     - not security_sshd_config_backup.stat.exists

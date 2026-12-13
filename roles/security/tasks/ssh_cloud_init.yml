@@ -15,7 +15,6 @@
     dest: /etc/ssh/sshd_config.d/50-cloud-init.conf.ansible-backup
     remote_src: true
     mode: "0600"
-    validate: 'sshd -T -f %s'
   when:
     - security_cloud_init_ssh_override.stat.exists
     - not ansible_check_mode
