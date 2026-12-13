@@ -16,6 +16,7 @@
         remote_src: true
         mode: "0600"
       when: sshd_backup.stat.exists
+      notify: Restart SSH
 
     - name: Check for cloud-init SSH override backup
       ansible.builtin.stat:
@@ -29,7 +30,9 @@
         remote_src: true
         mode: "0600"
       when: cloud_init_backup.stat.exists
+      notify: Restart SSH
 
+  handlers:
     - name: Restart SSH
       ansible.builtin.service:
         name: ssh
