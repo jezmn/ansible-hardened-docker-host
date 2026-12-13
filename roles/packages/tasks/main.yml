@@ -38,9 +38,6 @@
     update_cache: true
     autoremove: true
     autoclean: true
-  notify:
-    - Start chrony
-    - Start fail2ban
 
 - name: Configure fail2ban sshd jail
   ansible.builtin.template:
@@ -53,6 +50,18 @@
 - name: Validate fail2ban configuration
   ansible.builtin.command: fail2ban-client -t
   changed_when: false
+
+- name: Ensure chrony is running and enabled
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+
+- name: Ensure fail2ban is running and enabled
+  ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: true
 
 - name: Ensure server timezone is UTC
   community.general.timezone:
