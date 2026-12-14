@@ -95,7 +95,7 @@ ansible-playbook -i hosts.ini jezmn.ansible_hardened_docker_host.site.yml --ask-
 │   ├── hosts.ini.example
 │   ├── hosts-bootstrap.ini.example
 │   └── group_vars/
-│       ├── bootstrap.yml
+│       ├── all.yml
 │       └── servers/
 │           ├── users.yml
 │           └── vault.yml
@@ -125,6 +125,7 @@ ansible-playbook -i hosts.ini jezmn.ansible_hardened_docker_host.site.yml --ask-
 ├── .ansible-lint
 ├── .gitignore
 ├── LICENSE
+├── CHANGELOG.md
 ├── README.md
 ├── galaxy.yml
 ├── meta/

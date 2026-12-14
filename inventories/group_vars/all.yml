@@ -1,0 +1,8 @@
+---
+# Provisioning account created by the bootstrap playbook.
+# The security role includes it in sshd AllowUsers.
+bootstrap_user_name: ansible
+
+# Public key for the provisioning account.
+# This is the .pub of ~/.ssh/ansible_ed25519.
+bootstrap_user_ssh_public_key: "<ssh_public_key>"

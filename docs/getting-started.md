@@ -22,7 +22,7 @@ Copy the [repository templates](https://github.com/jezmn/ansible-hardened-docker
 hosts-bootstrap.ini
 hosts.ini
 group_vars/
-├── bootstrap.yml
+├── all.yml
 └── servers/
     ├── users.yml
     └── vault.yml
@@ -48,7 +48,7 @@ keypairs are in play. Don't mix them up:
 | Keypair | Private key path | Public key |
 |---|---|---|
 | `~/.ssh/provider_ed25519` | `hosts-bootstrap.ini` (`ansible_ssh_private_key_file`) | uploaded to your provider |
-| `~/.ssh/ansible_ed25519` | `hosts.ini` (`ansible_ssh_private_key_file`) | `group_vars/bootstrap.yml` |
+| `~/.ssh/ansible_ed25519` | `hosts.ini` (`ansible_ssh_private_key_file`) | `group_vars/all.yml` |
 
 #### Configure the bootstrap inventory
 
@@ -79,10 +79,11 @@ Generate the `ansible` provisioning user's keypair. This user is what
 ```bash
 ssh-keygen -t ed25519 -C "ansible" -f ~/.ssh/ansible_ed25519
 ```
-Put the public key (`~/.ssh/ansible_ed25519.pub`) in
-`group_vars/bootstrap.yml`:
+Put the account name and the public key (`~/.ssh/ansible_ed25519.pub`)
+in `group_vars/all.yml`, the name is added to AllowUsers:
 
 ```yaml
+# group_vars/all.yml
 bootstrap_user_name: ansible
 bootstrap_user_ssh_public_key: "<ssh_public_key>"
 ```

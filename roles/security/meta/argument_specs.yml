@@ -63,10 +63,10 @@ argument_specs:
       security_ssh_extra_allowed_users:
         type: list
         elements: str
-        default: [ansible]
+        default: []
         description:
-          - Extra usernames allowed in sshd AllowUsers, on top of users_accounts.
-          - Defaults to the provisioning user (ansible) created by the bootstrap role.
+          - Extra usernames allowed in sshd AllowUsers, on top of
+            users_accounts and the provisioning account.
       security_ssh_ciphers:
         type: list
         elements: str
