@@ -212,6 +212,6 @@ Swap defaults live in `roles/swap/defaults/main.yml`:
 
 ```yaml
 swap_file_path: /swapfile
-swap_file_size_mb: '2048'
-swap_swappiness: '60'
+swap_file_size_mb: 2048
+swap_swappiness: 60
 ```

@@ -10,12 +10,12 @@ argument_specs:
         default: /swapfile
         description: Path of the swap file.
       swap_file_size_mb:
-        type: str
-        default: '2048'
+        type: int
+        default: 2048
         description: Size of the swap file in megabytes.
       swap_swappiness:
-        type: str
-        default: '60'
+        type: int
+        default: 60
         description: Kernel swappiness (0-100).
       swap_file_state:
         type: str
