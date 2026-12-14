@@ -4,6 +4,7 @@
   gather_facts: true
   vars:
     security_autoupdate_reboot: "false"
+    bootstrap_user_name: ansible
   tasks:
     - name: Update apt cache
       ansible.builtin.apt:
