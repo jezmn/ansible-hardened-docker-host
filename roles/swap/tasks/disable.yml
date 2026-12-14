@@ -1,4 +1,13 @@
 ---
+- name: Check if the swap file is active
+  ansible.builtin.command:
+    argv:
+      - swapon
+      - --show=NAME
+      - --noheadings
+  register: swap_active_devices
+  changed_when: false
+
 - name: Disable swap (if configured).
   ansible.builtin.command:
     argv:
@@ -6,7 +15,7 @@
       - "{{ swap_file_path }}"
   args:
     removes: "{{ swap_file_path }}"
-  when: ansible_facts.memory_mb['swap']['total'] > 0
+  when: swap_file_path in swap_active_devices.stdout_lines
 
 - name: Ensure swap file doesn't exist (if configured).
   ansible.builtin.file:
