@@ -1,4 +1,11 @@
 ---
+- name: Remove ephemeral interface entries from the sysctl file
+  ansible.builtin.lineinfile:
+    path: /etc/sysctl.d/99-hardening.conf
+    regexp: '^net\.ipv4\.conf\.(veth|br-)[^ ]*\.rp_filter\s*='
+    state: absent
+  when: ansible_facts.virtualization_type not in ["docker", "container"]
+
 - name: Apply kernel hardening sysctls
   ansible.posix.sysctl:
     name: "{{ item.key }}"
@@ -19,12 +26,14 @@
     - ansible_facts.virtualization_type not in ["docker", "container"]
 
 - name: Apply reverse path filtering per interface
-  ansible.posix.sysctl:
-    name: "net.ipv4.conf.{{ item.item }}.rp_filter"
-    value: "1"
-    state: present
-    sysctl_file: /etc/sysctl.d/99-hardening.conf
+  ansible.builtin.command:
+    argv:
+      - sysctl
+      - -w
+      - "net.ipv4.conf.{{ item.item }}.rp_filter=1"
   loop: "{{ security_rp_filter_iface.results | default([]) }}"
+  register: security_rp_filter_applied
+  changed_when: false
   when:
     - ansible_facts.virtualization_type not in ["docker", "container"]
     - item.stat is defined
