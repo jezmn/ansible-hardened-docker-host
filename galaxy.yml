@@ -1,7 +1,7 @@
 ---
 namespace: jezmn
 name: ansible_hardened_docker_host
-version: 0.3.0
+version: 0.4.0
 readme: README.md
 authors:
     - jezmn

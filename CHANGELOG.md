@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- `security_ssh_port`: SSH port shared by `sshd_config` and the UFW limit rule.
+- `reboot_if_needed_enabled`: apply updates without rebooting; the host can be
+  restarted later manually.
+
+### Changed (breaking)
+
+- `bootstrap_user_name` is now required in inventory (previously the
+  security role defaulted it to `ansible`).
+- `security_ssh_extra_allowed_users` no longer defaults to `[ansible]`.
+
+### Fixed
+
+- chrony and fail2ban service state is enforced on repeat runs.
+- SSH rollback only restarts sshd when a restore changed something.
+- AllowUsers no longer locks out a renamed provisioning account.
+- The Docker apt repository works on ARM hosts (dropped hardcoded amd64).
+- `swapoff` only runs when the swap file itself is active.
+- The cleanup cron reports errors to cron mail instead of discarding stderr.
+- Build cache size unified between the daemon gc policy and the weekly cron
+  (5GB default).
+- Swap spec declares sizes as integers.
+- Kernel sysctl runs no longer fail on stale Docker interface entries
+  left in the persistent sysctl file.
+- Disabling automatic reboots now removes a previous "true" setting
+  instead of leaving it in place.
+- Molecule: idempotence no longer fails on apt cache refresh; the rollback
+  scenario defines required vars; sshd tests assert effective configuration.
+
 ## 0.3.0
 
 - Cap journald disk usage with `SystemMaxUse=1G`.
