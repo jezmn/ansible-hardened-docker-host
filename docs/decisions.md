@@ -157,7 +157,7 @@ hosts and never overwrites an existing one. Set `docker_daemon_force: true`
 to let the role manage it fully.
 
 The weekly cron runs three bounded prunes instead of `docker system prune
--af` because it would also delete useful cached base images.
+-af` to keep unused networks, which the system prune would also remove.
 
 ## journald disk cap
 
