@@ -13,9 +13,14 @@
 - `bootstrap_user_name` is now required in inventory (previously the
   security role defaulted it to `ansible`).
 - `security_ssh_extra_allowed_users` no longer defaults to `[ansible]`.
+- Keys for accounts in `users_accounts` are now managed exclusively;
+  keys added by hand are removed on the next run.
+- Accounts with `sudo: false` are removed from the `sudo` group.
 
 ### Fixed
 
+- Rotated password hashes in the vault are now applied to existing
+  accounts.
 - chrony and fail2ban service state is enforced on repeat runs.
 - SSH rollback only restarts sshd when a restore changed something.
 - AllowUsers no longer locks out a renamed provisioning account.
