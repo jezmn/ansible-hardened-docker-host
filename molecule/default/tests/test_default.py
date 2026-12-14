@@ -11,15 +11,19 @@ def test_ssh_key_installed(host):
 
 
 def test_sshd_password_auth_disabled(host):
-    config = host.file("/etc/ssh/sshd_config")
-    assert "PasswordAuthentication no" in config.content_string
+    effective = host.check_output(
+        "sshd -T -C user=root,host=localhost,addr=127.0.0.1"
+    )
+    assert "passwordauthentication no" in effective
 
 
 def test_sshd_forwarding_disabled(host):
-    config = host.file("/etc/ssh/sshd_config")
-    assert "AllowTcpForwarding no" in config.content_string
-    assert "AllowAgentForwarding no" in config.content_string
-    assert "X11Forwarding no" in config.content_string
+    effective = host.check_output(
+        "sshd -T -C user=root,host=localhost,addr=127.0.0.1"
+    )
+    assert "allowtcpforwarding no" in effective
+    assert "allowagentforwarding no" in effective
+    assert "x11forwarding no" in effective
 
 
 def test_docker_installed(host):
