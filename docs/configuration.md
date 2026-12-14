@@ -176,7 +176,7 @@ BuildKit garbage collection:
 
 - `log-opts` (`max-size: 10m`, `max-file: 3`): rotates container logs so they stop growing forever. 
   Existing containers keep the old behavior until you recreate them.
-- `builder.gc` (`defaultReservedSpace: 10GB`): target size for the BuildKit
+- `builder.gc` (`defaultReservedSpace: 5GB`): target size for the BuildKit
   build cache.
 
 The role only seeds `daemon.json` if it doesn't exist; it never overwrites an
@@ -201,7 +201,7 @@ Runs Sundays at 03:00:
 ```bash
 docker image prune -af --filter until=168h   # unused images older than 7 days
 docker container prune -f                    # stopped containers
-docker builder prune -f --keep-storage=5GB   # hard cap on build cache
+docker builder prune -f --keep-storage={{ docker_builder_gc_reserved_space }}   # hard cap on build cache
 ```
 
 Volumes are not pruned.

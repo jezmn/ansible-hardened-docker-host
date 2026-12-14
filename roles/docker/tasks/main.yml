@@ -98,7 +98,7 @@
     job: >-
       bash -c "docker image prune -af --filter until={{ docker_image_prune_older_than }};
       docker container prune -f;
-      docker builder prune -f --keep-storage=5GB" > /dev/null
+      docker builder prune -f --keep-storage={{ docker_builder_gc_reserved_space }}" > /dev/null
     hour: "3"
     minute: "0"
     weekday: "0"

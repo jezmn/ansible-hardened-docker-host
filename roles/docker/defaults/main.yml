@@ -7,7 +7,7 @@ docker_log_max_size: "10m"
 # Rendered as a string in daemon.json, as Docker requires.
 docker_log_max_files: "3"
 
-docker_builder_gc_reserved_space: "10GB"
+docker_builder_gc_reserved_space: "5GB"
 docker_live_restore: false
 
 # Only seed /etc/docker/daemon.json when absent. Set true to overwrite it.
