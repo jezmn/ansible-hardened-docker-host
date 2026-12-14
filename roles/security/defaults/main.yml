@@ -80,3 +80,6 @@ security_journald_max_use: "1G"
 
 # shared by sshd_config and the firewall UFW limit rule
 security_ssh_port: 22
+
+# Provisioning account included in sshd AllowUsers.
+bootstrap_user_name: ansible
