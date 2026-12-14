@@ -22,11 +22,10 @@ users_accounts:
 - `ssh_public_key`: the user's public SSH key for key-based auth
 
 The security role derives the `AllowUsers` SSH whitelist from this list
-automatically, plus the provisioning user (`ansible`) created by the bootstrap
-role. Together they are the only accounts allowed to log in. To whitelist
-additional pre-existing accounts, extend `security_ssh_extra_allowed_users`.
-Removing an account from both lists does not delete it, but prevents new SSH
-logins.
+plus the provisioning account (`bootstrap_user_name`, define it in your
+inventory). Removing an account from both lists does not delete it, but
+prevents new SSH logins. To whitelist additional pre-existing accounts,
+extend `security_ssh_extra_allowed_users`.
 
 ## Password hashes
 

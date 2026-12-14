@@ -114,8 +114,7 @@ argument_specs:
 
       bootstrap_user_name:
         type: str
-        required: false
-        default: ansible
+        required: true
         description:
           - Bootstrap account name, always included in sshd AllowUsers.
 

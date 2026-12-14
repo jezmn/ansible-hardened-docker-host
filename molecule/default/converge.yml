@@ -17,6 +17,7 @@
     users_passwords:
       alice: "$6$q4hi29MCqmuKhdiE$EErd2hIbyrHitK2rY1QRHtR/yzrBdDM5p/.G63ww3HT8Yvf3yE0HctC3fZKFMB/t.S00exaoIAlPdM6nSSEY90" # test-password
     security_autoupdate_reboot: "false"
+    bootstrap_user_name: ansible
   tasks:
     - name: Update apt cache
       ansible.builtin.apt:
