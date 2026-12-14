@@ -17,6 +17,7 @@
     regexp: "^(\/\/)?{{ item.key }} "
     line: "{{ item.key }} \"{{ item.value }}\";"
     state: present
+    create: true
     mode: "0644"
   loop:
     - { key: "Unattended-Upgrade::Automatic-Reboot", value: "{{ security_autoupdate_reboot }}" }
