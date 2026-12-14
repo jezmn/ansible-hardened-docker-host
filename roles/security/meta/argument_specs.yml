@@ -111,6 +111,14 @@ argument_specs:
         description:
           - Auto-logout inactive shell sessions after N seconds (CIS 5.4.3.2).
           - Set to 0 to disable.
+
+      bootstrap_user_name:
+        type: str
+        required: false
+        default: ansible
+        description:
+          - Bootstrap account name, always included in sshd AllowUsers.
+
       security_journald_max_use:
         type: str
         default: "1G"

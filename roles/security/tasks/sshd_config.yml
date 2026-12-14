@@ -84,7 +84,8 @@
 - name: Restrict SSH access to allowed users
   vars:
     ssh_allowed_users: >-
-      {{ (security_ssh_extra_allowed_users
+      {{ ([bootstrap_user_name]
+      + security_ssh_extra_allowed_users
       + users_accounts | map(attribute='name') | list)
       | unique | join(' ') }}
   ansible.builtin.lineinfile:

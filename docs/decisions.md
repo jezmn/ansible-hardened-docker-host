@@ -17,10 +17,9 @@ The security role writes `AllowUsers` from the user list in
 maintained list would be a foot-gun: adding a user to `users_accounts` and
 forgetting to add them to the SSH whitelist would lock them out.
 
-**Exception: The provisioning user.** The `ansible` account is created by the
-bootstrap role, not by `users`, so listing it in `users_accounts` would
-duplicate its management (user creation, password hash). It is whitelisted
-via `security_ssh_extra_allowed_users`, whose default is `[ansible]`.
+**The provisioning user.** The bootstrap role manages its account's key,
+and the security role includes `bootstrap_user_name` in `AllowUsers` by
+name, so the account is reachable no matter what it is called.
 
 ## Docker GPG key with `force: true`
 

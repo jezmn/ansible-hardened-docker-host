@@ -65,8 +65,7 @@ security_autoupdate_reboot: "false"
 security_autoupdate_reboot_time: "02:00"
 
 # Additional users appended to sshd AllowUsers.
-security_ssh_extra_allowed_users:
-  - ansible
+security_ssh_extra_allowed_users: []
 
 # Disable SSH TCP forwarding (CIS 5.1.8).
 # Set to "yes" if SSH tunnels (-L/-R/-D) are required.
